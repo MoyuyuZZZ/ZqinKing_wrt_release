@@ -86,11 +86,10 @@
 | 传输优化 | TCP BBR | `CONFIG_PACKAGE_kmod-tcp-bbr=y`（可选 `kmod-sched-fq`） | 配合开机 `sysctl` 持久化（见第 5 节） |
 | 代理分流 | OpenClash 及依赖 | `CONFIG_PACKAGE_luci-app-openclash=y` + `kmod-tun` + `dnsmasq-full` + `iptables-nft`/`nftables` | `custom_feed.sh` 已同步源码；自动拉取 ruby/bash/curl 等依赖 |
 | 轻量代理 | TinyProxy | `CONFIG_PACKAGE_tinyproxy=y`、`CONFIG_PACKAGE_luci-app-tinyproxy=y` | 默认 8888 端口；严禁无鉴权暴露至公网 |
-| DNS 过滤 | AdGuardHome | `CONFIG_PACKAGE_luci-app-adguardhome=y`（`INCLUDE_binary=y` 或 `n` 待定） | 与 OpenClash 共存时需规划 DNS 端口链，防 53 端口冲突/环路 |
+| DNS 过滤 | AdGuardHome | `CONFIG_PACKAGE_luci-app-adguardhome=y`（`INCLUDE_binary=n`，二进制随 `/mnt` 数据盘迁移） | 与 OpenClash 共存时需规划 DNS 端口链，防 53 端口冲突/环路 |
 | 策略路由 | PBR | `CONFIG_PACKAGE_luci-app-pbr=y` | 与 OpenClash 共存时注意规则优先级与 fw4 标记 |
 | 反代/DDNS | Lucky | `CONFIG_PACKAGE_luci-app-lucky=y` | 适合反代建站 + ACME 证书 + DDNS；注意与 Nginx 80/443 分工 |
 | 异地组网 | EasyTier + ZeroTier | `easytier`、`luci-app-easytier`、`zerotier`、`luci-app-zerotier` + `kmod-tun` | `sysupgrade.conf` 已默认保留 `/etc/easytier` |
-| 组播/IPTV | igmpproxy + msd_lite | `igmpproxy`、`msd_lite`、`luci-app-msd_lite` | `custom_feed.sh` 已内置 `msd_lite` |
 | 容器平台 | Docker 及 MacVlan 依赖 | 完整 `docker_deps.config` + `luci-app-dockerman=y` + `docker-compose` + `kmod-macvlan` + `kmod-ipvlan` + `ip-full` | 预装进固件；支持直接平移 MacVlan（独立 `daemon.json` 需配 UCI `alt_config_file`）或切换原生 nftables Bridge |
 | 文件与磁盘 | QuickFile + DiskMan + Samba4 + eMMC 健康 | `emmc.config`（`luci-app-quickfile`、`luci-app-diskman`、`luci-app-samba4`、`luci-app-emmc-health`、`sgdisk`、`resize2fs`、`smartmontools-drivedb`）+ `block-mount`、`kmod-fs-ext4`、`e2fsprogs`、`blkid`、`lsblk`、`mount-utils`、`swap-utils`、`parted`、`cfdisk`、`smartmontools` | 完整覆盖 eMMC 挂载、扩容与健康监控 |
 | 面板控制 | LED 管理器 | `CONFIG_PACKAGE_luci-app-athena-led=y`、`luci-i18n-athena-led-zh-cn=y` | 雅典娜前面板点阵屏 |
@@ -110,7 +109,7 @@
 | `luci-app-cupsd` | 设备配置及 `DEVICE_PACKAGES` | 移出 `DEVICE_PACKAGES` 并禁用 | 无打印服务器需求 |
 | `luci-app-autoreboot`、`coremark`、`qrencode` | `compile_base.config` | `# ... is not set` | 定时重启/跑分/二维码非必需 |
 | `xl2tpd`、`proto-bonding`、`luci-proto-wireguard`、`luci-proto-relay` | 设备配置 / `compile_base.config` | `# ... is not set` | 无对应拨号/聚合/中继需求（已有 EasyTier） |
-| 按需可选：`luci-app-upnp`、`luci-app-ttyd` | `compile_base.config` | 按个人习惯保留或关闭 | 手动端口映射 + SSH 习惯下可关闭减小暴露面 |
+| `luci-app-upnp`、`luci-app-ttyd`、`mii-tool`、`msd_lite`、`igmpproxy` | `compile_base.config` / 设备配置 | `# ... is not set` / 移除 | 手动端口映射 + SSH 习惯，已有 `ethtool`；IPTV 纯二层桥接透传组播由 `kmod-qca-mcs` 承载，无需组播代理 |
 
 ---
 
