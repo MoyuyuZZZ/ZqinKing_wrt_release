@@ -17,3 +17,13 @@ if uci show dropbear | grep -q "DirectInterface"; then
     uci commit dropbear
     /etc/init.d/dropbear restart
 fi
+
+# 若内核已加载 TCP BBR，持久化启用 BBR 拥塞控制（搭配默认 fq_codel）
+if grep -qw "bbr" /proc/sys/net/ipv4/tcp_available_congestion_control 2>/dev/null; then
+    mkdir -p /etc/sysctl.d
+    cat >/etc/sysctl.d/99-bbr.conf <<'EOF'
+net.core.default_qdisc = fq_codel
+net.ipv4.tcp_congestion_control = bbr
+EOF
+    sysctl -p /etc/sysctl.d/99-bbr.conf >/dev/null 2>&1 || true
+fi
