@@ -27,3 +27,20 @@ net.ipv4.tcp_congestion_control = bbr
 EOF
     sysctl -p /etc/sysctl.d/99-bbr.conf >/dev/null 2>&1 || true
 fi
+
+# 若已安装 vim，设置交互式登录 vi 别名及默认 UTF-8/行号配置
+if [ -x /usr/bin/vim ]; then
+    mkdir -p /etc/profile.d
+    cat >/etc/profile.d/99-vim.sh <<'EOF'
+[ -x /usr/bin/vim ] && alias vi='vim'
+EOF
+    if [ ! -f /root/.vimrc ]; then
+        cat >/root/.vimrc <<'EOF'
+set nocompatible
+set encoding=utf-8
+set fileencodings=utf-8,gbk,gb2312,latin1
+set number
+set backspace=indent,eol,start
+EOF
+    fi
+fi
