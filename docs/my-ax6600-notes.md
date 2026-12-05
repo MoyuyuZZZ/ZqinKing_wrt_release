@@ -89,13 +89,14 @@
 | DNS 过滤 | AdGuardHome | `CONFIG_PACKAGE_luci-app-adguardhome=y`（`INCLUDE_binary=y` 或 `n` 待定） | 与 OpenClash 共存时需规划 DNS 端口链，防 53 端口冲突/环路 |
 | 策略路由 | PBR | `CONFIG_PACKAGE_luci-app-pbr=y` | 与 OpenClash 共存时注意规则优先级与 fw4 标记 |
 | 反代/DDNS | Lucky | `CONFIG_PACKAGE_luci-app-lucky=y` | 适合反代建站 + ACME 证书 + DDNS；注意与 Nginx 80/443 分工 |
-| 异地组网 | EasyTier | `CONFIG_PACKAGE_easytier=y`、`CONFIG_PACKAGE_luci-app-easytier=y` + `kmod-tun` | `sysupgrade.conf` 已默认保留 `/etc/easytier` |
-| 容器平台 | Docker 及依赖 | 完整 `docker_deps.config` + `CONFIG_PACKAGE_luci-app-dockerman=y` + `luci-i18n-dockerman-zh-cn=y`（可选 `docker-compose`） | 预装进固件，自动带本仓库 nftables 补丁；`data_root` 放 `/mnt` |
-| 文件与磁盘 | QuickFile + DiskMan + Samba4 + eMMC 健康 | `emmc.config`（`luci-app-quickfile`、`luci-app-diskman`、`luci-app-samba4`、`luci-app-emmc-health`、`sgdisk`、`resize2fs`、`smartmontools-drivedb`） | 整段与需求高度重合，建议全部保留 |
+| 异地组网 | EasyTier + ZeroTier | `easytier`、`luci-app-easytier`、`zerotier`、`luci-app-zerotier` + `kmod-tun` | `sysupgrade.conf` 已默认保留 `/etc/easytier` |
+| 组播/IPTV | igmpproxy + msd_lite | `igmpproxy`、`msd_lite`、`luci-app-msd_lite` | `custom_feed.sh` 已内置 `msd_lite` |
+| 容器平台 | Docker 及 MacVlan 依赖 | 完整 `docker_deps.config` + `luci-app-dockerman=y` + `docker-compose` + `kmod-macvlan` + `kmod-ipvlan` + `ip-full` | 预装进固件；支持直接平移 MacVlan（独立 `daemon.json` 需配 UCI `alt_config_file`）或切换原生 nftables Bridge |
+| 文件与磁盘 | QuickFile + DiskMan + Samba4 + eMMC 健康 | `emmc.config`（`luci-app-quickfile`、`luci-app-diskman`、`luci-app-samba4`、`luci-app-emmc-health`、`sgdisk`、`resize2fs`、`smartmontools-drivedb`）+ `block-mount`、`kmod-fs-ext4`、`e2fsprogs`、`blkid`、`lsblk`、`mount-utils`、`swap-utils`、`parted`、`cfdisk`、`smartmontools` | 完整覆盖 eMMC 挂载、扩容与健康监控 |
 | 面板控制 | LED 管理器 | `CONFIG_PACKAGE_luci-app-athena-led=y`、`luci-i18n-athena-led-zh-cn=y` | 雅典娜前面板点阵屏 |
-| 局域网工具 | KMS + Etherwake | `CONFIG_PACKAGE_luci-app-vlmcsd=y`（KMS 激活）、`CONFIG_PACKAGE_luci-app-wol=y`（自动带 `etherwake`） | 注：若“KSM”指内核 KSM 内存合并而非 KMS，请再确认 |
-| USB 驱动 | USB 网卡 + 4G/5G 随身模块 | 保留 `usb.config`（已含 `kmod-usb-net-rtl8152` 支持 RTL8156B 2.5G、`ax88179`、`rndis`、`huawei-cdc-ncm`、`ipheth`、`usbmuxd`、`acm`、`serial-qualcomm`、exFAT/NTFS3/VFAT），建议增补：`kmod-usb-net-cdc-ether`、`kmod-usb-net-cdc-ncm`、`kmod-usb-net-qmi-wwan`、`kmod-usb-net-cdc-mbim`、`kmod-usb-serial-option`、`usb-modeswitch`、`luci-proto-qmi`、`luci-proto-ncm`（若用 Aquantia 2.5G 可加 `kmod-usb-net-aqc111`） | 若还计划外接 **USB Wi-Fi 无线网卡**（如 MT76/RTL88xx），需按具体芯片补对应 kmod |
-| 基础与排错 | 系统必要项 | `default-settings*`、`luci-lib-ipkg`、`kmod-inet-diag`、`kmod-netlink-diag`、`kmod-tls`、`openssl-util`、`fuse-utils`、`openssh-sftp-server`、`htop`、`tcpdump`、`xz-utils` | 保留以保证运维与排错能力 |
+| 局域网工具 | KMS + Etherwake | `CONFIG_PACKAGE_luci-app-vlmcsd=y`、`CONFIG_PACKAGE_luci-app-wol=y`、`CONFIG_PACKAGE_etherwake=y` | 含 CLI 与 LuCI |
+| USB 驱动 | USB 网卡 + 4G/5G 随身模块 | 保留 `usb.config`（已含 `kmod-usb-net-rtl8152` 支持 RTL8156B 2.5G、`ax88179`、`rndis`、`huawei-cdc-ncm`、`ipheth`、`usbmuxd`、`acm`、`serial-qualcomm`、exFAT/NTFS3/VFAT），增补：`kmod-usb-net-cdc-ether`、`kmod-usb-net-cdc-ncm`、`kmod-usb-net-qmi-wwan`、`kmod-usb-net-cdc-mbim`、`kmod-usb-serial-option`、`usb-modeswitch`、`luci-proto-qmi`、`luci-proto-ncm` | 不含 USB Wi-Fi 无线网卡驱动 |
+| 脚本与排错 | 迁移/运维/诊断 CLI | `bash`、`sshpass`、`wget-ssl`、`ca-bundle`、`ca-certificates`、`rsync`、`openssh-client`、`openssh-sftp-server`、`vim-full`、`htop`、`iperf3`、`ss`、`tcpdump`、`ethtool`、`conntrack`、`jq`、`curl`、`tar`、`unzip`、`xz-utils`、`default-settings*`、`luci-lib-ipkg`、`kmod-inet-diag`、`kmod-netlink-diag`、`kmod-tls`、`openssl-util`、`fuse-utils` | 覆盖定时脚本、断点续传迁移与网络排错；明确排除与 NSS 冲突的 `turboacc`/`nft-offload`/`bridger` 及 `bandix` |
 
 ### 4.2 可安全移除或禁用的非必要软件包
 
