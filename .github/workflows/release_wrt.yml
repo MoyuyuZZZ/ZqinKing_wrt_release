@@ -11,6 +11,7 @@ on:
         default: my_ax6600_libwrt
         options:
           - my_ax6600_libwrt
+          - moyu-nn6000v2-custom
           - aliyun_ap8220_immwrt
           - aliyun_ap8220_libwrt
           - cmcc_rax3000m_immwrt
