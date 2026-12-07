@@ -24,6 +24,7 @@ update_vantage() {
     local repo_url="https://github.com/anothaDev/luci-theme-vantage.git"
     local dst_theme_path="$BUILD_DIR/feeds/luci/themes/luci-theme-vantage"
     local dst_app_path="$BUILD_DIR/feeds/luci/applications/luci-app-vantage"
+    local dst_aps_path="$BUILD_DIR/feeds/luci/applications/luci-app-vantage-aps"
     local tmp_dir
     local commit_hash
     tmp_dir=$(mktemp -d)
@@ -38,6 +39,7 @@ update_vantage() {
 
     if [ ! -f "$tmp_dir/luci-theme-vantage/Makefile" ] ||
        [ ! -f "$tmp_dir/luci-app-vantage/Makefile" ] ||
+       [ ! -f "$tmp_dir/luci-app-vantage-aps/Makefile" ] ||
        [ ! -f "$tmp_dir/luci-theme-vantage/htdocs/luci-static/vantage/vantage.css" ] ||
        [ ! -d "$tmp_dir/luci-theme-vantage/ucode/template/themes/vantage" ]; then
         echo "错误：Vantage 仓库缺少预期的主题、运行时资源或 dashboard 包目录" >&2
@@ -54,10 +56,11 @@ update_vantage() {
     if [ -d "$BUILD_DIR/package/feeds/luci" ]; then
         find "$BUILD_DIR/package/feeds/luci" -mindepth 1 -maxdepth 1 -name "luci-theme-*" ! -name "luci-theme-vantage" -exec rm -rf -- {} +
     fi
-    rm -rf "$dst_theme_path" "$dst_app_path"
+    rm -rf "$dst_theme_path" "$dst_app_path" "$dst_aps_path"
     mkdir -p "$BUILD_DIR/feeds/luci/themes" "$BUILD_DIR/feeds/luci/applications"
     mv "$tmp_dir/luci-theme-vantage" "$dst_theme_path"
     mv "$tmp_dir/luci-app-vantage" "$dst_app_path"
+    mv "$tmp_dir/luci-app-vantage-aps" "$dst_aps_path"
     rm -rf "$tmp_dir"
 
     local compatibility_patch="$BASE_PATH/patches/luci-theme-vantage-bootstrap-migration.patch"

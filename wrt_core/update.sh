@@ -111,6 +111,7 @@ stage_pre_install_source_fixes() {
     set_nginx_default_config
     update_uwsgi_limit_as
     update_vantage
+    install_vantage_nss_tile
     update_nginx_ubus_module
     check_default_settings
     install_opkg_distfeeds

@@ -31,12 +31,15 @@ chmod 600 "$BUILD_DIR/package/emortal/autocore/files/tempinfo"
 fix_default_set
 change_cpuusage
 update_nss_diag
+install_vantage_nss_tile
 install_pbr_cmcc
 check_install uci-defaults/991_custom_settings package/base-files/files/etc/uci-defaults/991_custom_settings 544
 check_install uci-defaults/992_set-wifi-uci.sh package/base-files/files/etc/uci-defaults/992_set-wifi-uci.sh 544
 check_install sbin/cpuusage target/linux/qualcommax/base-files/sbin/cpuusage 755
 check_install sbin/hnatusage target/linux/mediatek/filogic/base-files/sbin/cpuusage 755
 check_install sbin/nss_diag.sh package/kernel/mac80211/files/nss_diag.sh 755
+check_install vantage/vantage.tile.nss target/linux/qualcommax/base-files/usr/share/rpcd/ucode/vantage.tile.nss 644
+check_install vantage/vantage-tile-nss.json target/linux/qualcommax/base-files/usr/share/rpcd/acl.d/vantage-tile-nss.json 644
 check_install pbr/pbr.user.cmcc package/feeds/packages/pbr/files/usr/share/pbr/pbr.user.cmcc 644
 check_install pbr/pbr.user.cmcc6 package/feeds/packages/pbr/files/usr/share/pbr/pbr.user.cmcc6 644
 check_install misc/tempinfo package/emortal/autocore/files/tempinfo 600

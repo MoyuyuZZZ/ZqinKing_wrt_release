@@ -159,6 +159,14 @@ update_nss_diag() {
     fi
 }
 
+install_vantage_nss_tile() {
+    local qualcommax_rpcd_dir="$BUILD_DIR/target/linux/qualcommax/base-files/usr/share/rpcd"
+    if [[ "${THEME_SET:-}" == "vantage" ]] && [ -d "$BUILD_DIR/target/linux/qualcommax" ]; then
+        install -Dm644 "$BASE_PATH/files/vantage/vantage.tile.nss" "$qualcommax_rpcd_dir/ucode/vantage.tile.nss"
+        install -Dm644 "$BASE_PATH/files/vantage/vantage-tile-nss.json" "$qualcommax_rpcd_dir/acl.d/vantage-tile-nss.json"
+    fi
+}
+
 update_dnsmasq_conf() {
     local file="$BUILD_DIR/package/network/services/dnsmasq/files/dhcp.conf"
     if [ -d "$(dirname "$file")" ] && [ -f "$file" ]; then

@@ -1,0 +1,10 @@
+{
+	"vantage-tile-nss": {
+		"description": "Vantage dashboard tile: Qualcomm QCA NSS NPU utilization, frequency, PPE flows and ECM accelerated connections (read-only)",
+		"read": {
+			"ubus": {
+				"vantage.tile.nss": [ "status" ]
+			}
+		}
+	}
+}
