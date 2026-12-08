@@ -72,7 +72,8 @@ EOF
 \t\$(INSTALL_DATA) ./files/99-distfeeds.conf \$(1)/etc/99-distfeeds.conf\n" $emortal_def_dir/Makefile
 
         sed -i "/exit 0/i\\
-[ -f \'/etc/99-distfeeds.conf\' ] && mv \'/etc/99-distfeeds.conf\' \'/etc/opkg/distfeeds.conf\'\n\
-sed -ri \'/check_signature/s@^[^#]@#&@\' /etc/opkg.conf\n" $emortal_def_dir/files/99-default-settings
+[ -d \'/etc/opkg\' ] && [ -f \'/etc/99-distfeeds.conf\' ] && mv \'/etc/99-distfeeds.conf\' \'/etc/opkg/distfeeds.conf\'\n\
+[ -f \'/etc/opkg.conf\' ] && sed -ri \'/check_signature/s@^[^#]@#&@\' /etc/opkg.conf\n\
+[ ! -d \'/etc/opkg\' ] && rm -f \'/etc/99-distfeeds.conf\'\n" $emortal_def_dir/files/99-default-settings
     fi
 }
