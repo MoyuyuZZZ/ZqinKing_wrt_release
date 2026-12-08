@@ -99,6 +99,19 @@ update_ath11k_fw() {
             sed -i 's/ath11k-firmware-ipq8074\([^-[:alnum:]_]\|$\)/ath11k-firmware-ipq8074-ddwrt\1/g' "$ipq807_target"
         fi
 
+        local image_mk
+        for image_mk in \
+            "$BUILD_DIR/target/linux/qualcommax/image/ipq60xx.mk" \
+            "$BUILD_DIR/target/linux/qualcommax/image/ipq807x.mk"; do
+            if [ -f "$image_mk" ]; then
+                sed -i \
+                    -e 's/ath11k-firmware-qcn9074\([^-[:alnum:]_]\|$\)/ath11k-firmware-qcn9074-ddwrt\1/g' \
+                    -e 's/ath11k-firmware-ipq6018\([^-[:alnum:]_]\|$\)/ath11k-firmware-ipq6018-ddwrt\1/g' \
+                    -e 's/ath11k-firmware-ipq8074\([^-[:alnum:]_]\|$\)/ath11k-firmware-ipq8074-ddwrt\1/g' \
+                    "$image_mk"
+            fi
+        done
+
         if [ -f "$ipq60_target" ] || [ -f "$ipq807_target" ]; then
             echo "已同步 ipq60xx/ipq807x ath11k 固件依赖为 ddwrt 包名。"
         fi
